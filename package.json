@@ -1,0 +1,31 @@
+{
+  "scripts": {
+    "start": "nodemon app.js",
+    "worker": "node utils/emailWorker.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "bcryptjs": "^3.0.2",
+    "body-parser": "^2.2.0",
+    "connect-flash": "^0.1.1",
+    "connect-mongodb-session": "^5.0.0",
+    "csurf": "^1.11.0",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-handlebars": "^8.0.2",
+    "express-session": "^1.18.2",
+    "express-validator": "^7.2.1",
+    "mongodb": "^6.19.0",
+    "mongoose": "^8.18.1",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.5",
+    "nodemailer": "^7.0.6",
+    "nodemailer-sendgrid": "^1.0.3",
+    "nodemon": "^3.1.10",
+    "pdfkit": "^0.17.2",
+    "pug": "^3.0.3",
+    "sequelize": "^6.37.7",
+    "stripe": "^19.0.0"
+  }
+}

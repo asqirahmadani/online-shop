@@ -1,0 +1,44 @@
+<%- include('../includes/head.ejs')%>
+   <link rel="stylesheet" href="/css/cart.css">
+   </head>
+
+   <body>
+      <%- include('../includes/navigation.ejs')%>
+         <main>
+            <h1 class="page-title">Your Shopping Cart</h1>
+            <div style="margin-bottom: 3rem;">
+               <% if (products.length> 0) { %>
+                  <ul class="cart-list">
+                     <% products.forEach(product=> { %>
+                        <li class="cart-item">
+                           <div class="item-content">
+                              <div class="product-info">
+                                 <div class="product-name">
+                                    <%= product.productId.title %>
+                                 </div>
+                                 <span class="product-quantity">quantity: <%= product.quantity %></span>
+                              </div>
+                              <form class="delete-form" action="/cart-delete-item" method="POST">
+                                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                 <input type="hidden" value="<%= product.productId._id %>" name="productId">
+                                 <button class="btn-delete" type="submit">
+                                    <span class="delete-icon"></span>
+                                    Delete
+                                 </button>
+                              </form>
+                           </div>
+                        </li>
+                        <% }) %>
+                  </ul>
+                  <a class="btn" href="/checkout">Order Now</a>
+            </div>
+            <% } else { %>
+               <div class="empty-cart">
+                  <div class="empty-cart-icon">🛒</div>
+                  <h1>No Products in Cart!!</h1>
+                  <p style="color: #6c757d; margin-top: 0.5rem;">Your cart is empty. Start shopping to add items!
+                  </p>
+               </div>
+               <% } %>
+         </main>
+         <%- include('../includes/end.ejs') %>

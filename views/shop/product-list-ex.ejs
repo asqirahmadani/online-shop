@@ -1,0 +1,51 @@
+<%- include('../includes/head.ejs')%>
+   <link rel="stylesheet" href="/css/main.css">
+   <link rel="stylesheet" href="/css/product.css">
+   </head>
+
+   <body>
+      <%- include('../includes/navigation.ejs')%>
+
+         <main>
+            <% if (prods.length> 0) { %>
+               <div class="grid">
+                  <% for (let product of prods) { %>
+                     <div class="wrapper">
+                        <div class="card">
+                           <article class="card product-item">
+                              <div class="front-page">
+                                 <header class="card_header">
+                                    <h1 class="card_title">
+                                       <%= product.title %>
+                                    </h1>
+                                 </header>
+                                 <div class="card_image">
+                                    <img src="/<%= product.imageUrl %>" alt="<%= product.title %>">
+                                 </div>
+                                 <div class="card_content">
+                                    <h2 class="product_price">
+                                       $<%= product.price %>
+                                    </h2>
+                                    <p class="product_description">
+                                       <%= product.description%>
+                                    </p>
+                                 </div>
+                              </div>
+                              <div class="back-page">
+                                 <div class="card_actions">
+                                    <form action="/products/<%= product._id %>" method="GET">
+                                       <button class="btn">Details</button>
+                                    </form>
+                                    <%- include('../includes/add-to-cart.ejs', {product: product}) %>
+                                 </div>
+                              </div>
+                           </article>
+                        </div>
+                     </div>
+                     <% } %>
+               </div>
+               <% } else { %>
+                  <h2>Product Not Found!!</h2>
+                  <% } %>
+         </main>
+         <%- include('../includes/end.ejs') %>

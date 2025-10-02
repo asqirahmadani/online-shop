@@ -1,0 +1,80 @@
+<%- include('../includes/head.ejs')%>
+   <link rel="stylesheet" href="/css/main.css">
+   <link rel="stylesheet" href="/css/product.css">
+   <link rel="stylesheet" href="/css/auth.css">
+   </head>
+
+   <body>
+      <%- include('../includes/navigation.ejs')%>
+
+         <% if (errorMessage && errorMessage.length> 0) { %>
+            <div class="error-container">
+               <div class="error-notification" id="errorNotification">
+                  <span class="error-icon">⚠️</span>
+                  <span>
+                     <%= errorMessage %>
+                  </span>
+               </div>
+            </div>
+            <% } %>
+
+               <main>
+                  <form class="product-form"
+                     action="/admin/<% if (editing) {%>edit-product<% } else { %>add-product<% } %>" method="POST"
+                     enctype="multipart/form-data">
+                     <div>
+                        <label for="title">Title</label>
+                        <input type="text" name="title" id="title"
+                           class="<%= validationErrors.find(e => e.path === 'title') ? 'invalid-input' : 'input-field' %>"
+                           value="<% if (editing || hasError) {%><%= product.title %><% } %>">
+                     </div>
+                     <!-- <div>
+                        <label for="imageUrl">Image URL</label>
+                        <input type="text" name="imageUrl" id="imageUrl"
+                           class="<%= validationErrors.find(e => e.path === 'imageUrl') ? 'invalid-input' : 'input-field' %>"
+                           value="<% if (editing || hasError) {%><%= product.imageUrl %><% } %>">
+                     </div> -->
+                     <div>
+                        <label for="image">Image</label>
+                        <input type="file" name="image" id="image">
+                     </div>
+                     <div>
+                        <label for="price">Price</label>
+                        <input type="number" name="price" id="price" step="0.01"
+                           class="<%= validationErrors.find(e => e.path === 'price') ? 'invalid-input' : 'input-field' %>"
+                           value="<% if (editing || hasError) {%><%= product.price %><% } %>">
+                     </div>
+                     <div>
+                        <label for="description">Description</label>
+                        <textarea name="description" id="description"
+                           class="<%= validationErrors.find(e => e.path === 'description') ? 'invalid-input' : 'input-field' %>"
+                           rows="5"><% if (editing || hasError) {%><%= product.description%><% } %></textarea>
+                     </div>
+                     <% if (editing) { %>
+                        <input type="hidden" value="<%= product._id %>" name="productId">
+                        <% } %>
+                           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                           <button type="submit" class="btn">
+                              <% if (editing) { %> Update Product <% } else { %> Add Product <% } %>
+                           </button>
+                  </form>
+
+                  <script>
+                     // Auto-hide error notification after 5 seconds
+                     document.addEventListener('DOMContentLoaded', function () {
+                        const errorNotification = document.getElementById('errorNotification');
+
+                        if (errorNotification) {
+                           setTimeout(() => {
+                              errorNotification.classList.add('fade-out');
+                              setTimeout(() => {
+                                 errorNotification.remove();
+                              }, 300);
+                           }, 5000); // Hide after 5 seconds
+                        }
+                     });
+                  </script>
+
+               </main>
+
+               <%- include('../includes/end.ejs')%>

@@ -1,0 +1,353 @@
+.login {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   min-height: 100vh;
+   background: #dfdfdf;
+}
+
+.login-box {
+   display: flex;
+   justify-content: center;
+   flex-direction: column;
+   width: 440px;
+   height: 480px;
+   padding: 30px;
+}
+
+.login-header {
+   text-align: center;
+   margin: 20px 0 40px 0;
+}
+
+.login-header header {
+   color: #333;
+   font-size: 30px;
+   font-weight: 600;
+}
+
+.input-box .input-field {
+   width: 100%;
+   height: 60px;
+   font-size: 17px;
+   padding: 0 25px;
+   margin-bottom: 15px;
+   border-radius: 30px;
+   border: none;
+   box-shadow: 0px 5px 10px 1px rgba(0, 0, 0, 0.05);
+   outline: none;
+   transition: .3s;
+}
+
+.input-box input.invalid-input,
+.input-box textarea.invalid-input {
+   border-color: red;
+   width: 100%;
+   height: 60px;
+   font-size: 17px;
+   padding: 0 25px;
+   margin-bottom: 15px;
+   border-radius: 30px;
+   box-shadow: 0px 5px 10px 1px rgba(0, 0, 0, 0.05);
+   outline: none;
+   transition: .3s;
+}
+
+::placeholder {
+   font-weight: 500;
+}
+
+.input-field:focus {
+   width: 105%;
+}
+
+.forgot {
+   display: flex;
+   justify-content: space-between;
+   margin-bottom: 40px;
+}
+
+section {
+   display: flex;
+   align-items: center;
+   font-size: 14px;
+   color: #555;
+}
+
+#check {
+   margin-right: 10px;
+}
+
+a {
+   text-decoration: none;
+}
+
+a:hover {
+   text-decoration: underline;
+}
+
+section a {
+   color: #555;
+}
+
+.input-submit {
+   position: relative;
+}
+
+.submit-btn {
+   width: 100%;
+   height: 60px;
+   background: #222;
+   border: none;
+   border-radius: 30px;
+   cursor: pointer;
+   transition: .3s;
+}
+
+.input-submit label {
+   position: absolute;
+   top: 45%;
+   left: 50%;
+   color: #fff;
+   -webkit-transform: translate(-50%, -50%);
+   -ms-transform: translate(-50%, -50%);
+   transform: translate(-50%, -50%);
+   cursor: pointer;
+}
+
+.submit-btn:hover {
+   background: #000;
+   transform: scale(1.05, 1);
+}
+
+.sign-up-link {
+   text-align: center;
+   font-size: 15px;
+   margin-top: 20px;
+}
+
+.sign-up-link a {
+   color: #000;
+   font-weight: 600;
+}
+
+.error {
+   background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+   color: white;
+   padding: 12px 20px;
+   border-radius: 8px;
+   text-align: center;
+   font-size: 14px;
+   font-weight: 500;
+   box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+   display: none;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   border: 1px solid rgba(255, 255, 255, 0.2);
+   backdrop-filter: blur(10px);
+   max-width: 400px;
+   width: 90%;
+   margin: 0 auto;
+   pointer-events: auto;
+   animation: slideInFromTop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+   will-change: transform, opacity;
+   backface-visibility: hidden;
+   -webkit-font-smoothing: antialiased;
+}
+
+.error-container {
+   position: fixed;
+   top: 20px;
+   left: 0;
+   right: 0;
+   z-index: 1000;
+   display: flex;
+   justify-content: center;
+   align-items: flex-start;
+   pointer-events: none;
+}
+
+.error-notification {
+   background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+   color: white;
+   padding: 12px 20px;
+   border-radius: 8px;
+   text-align: center;
+   font-size: 14px;
+   font-weight: 500;
+   box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   border: 1px solid rgba(255, 255, 255, 0.2);
+   backdrop-filter: blur(10px);
+   max-width: 400px;
+   width: 90%;
+   margin: 0 auto;
+   pointer-events: auto;
+   animation: slideInFromTop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+   will-change: transform, opacity;
+   backface-visibility: hidden;
+   -webkit-font-smoothing: antialiased;
+}
+
+.error-notification .error-icon {
+   font-size: 16px;
+}
+
+/* Success variant */
+.error-notification.success {
+   background: linear-gradient(135deg, #51cf66, #40c057);
+   box-shadow: 0 8px 25px rgba(81, 207, 102, 0.4);
+}
+
+/* Alternative: Top overlay style */
+.error-overlay {
+   position: fixed;
+   top: 0;
+   left: 0;
+   right: 0;
+   background: linear-gradient(135deg, rgba(255, 107, 107, 0.95), rgba(238, 90, 82, 0.95));
+   color: white;
+   padding: 15px 20px;
+   text-align: center;
+   font-size: 14px;
+   font-weight: 500;
+   z-index: 1000;
+   animation: slideDownOverlay 0.3s ease-out;
+   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+   backdrop-filter: blur(5px);
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes slideInFromTop {
+   from {
+      opacity: 0;
+      transform: translateY(-50px) scale(0.9);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+   }
+}
+
+@keyframes slideDownOverlay {
+   from {
+      opacity: 0;
+      transform: translateY(-100%);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+@keyframes fadeOut {
+   from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+   }
+
+   to {
+      opacity: 0;
+      transform: translateY(-30px) scale(0.9);
+   }
+}
+
+@keyframes slideUpOverlay {
+   from {
+      opacity: 1;
+      transform: translateY(0);
+   }
+
+   to {
+      opacity: 0;
+      transform: translateY(-100%);
+   }
+}
+
+/* Fade out classes */
+.error-notification.fade-out {
+   animation: fadeOut 0.3s ease-in forwards;
+}
+
+.error-overlay.fade-out {
+   animation: slideUpOverlay 0.3s ease-in forwards;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+   .error-container {
+      top: 15px;
+      padding: 0 10px;
+   }
+
+   .error-notification {
+      font-size: 13px;
+      padding: 10px 15px;
+      width: 100%;
+      max-width: none;
+   }
+
+   .error-overlay {
+      padding: 12px 15px;
+      font-size: 13px;
+   }
+}
+
+.error-notification.smooth {
+   animation: smoothSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes smoothSlideIn {
+   0% {
+      opacity: 0;
+      transform: translateY(-60px) scale(0.8);
+   }
+
+   50% {
+      opacity: 0.8;
+      transform: translateY(-10px) scale(1.02);
+   }
+
+   100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+   }
+}
+
+/* ===== ADDITIONAL STYLES ===== */
+
+/* Pulse effect untuk menarik perhatian */
+.error-notification.pulse {
+   animation: slideInFromTop 0.4s ease-out, pulse 2s infinite 0.5s;
+}
+
+@keyframes pulse {
+
+   0%,
+   100% {
+      transform: translateX(-50%) scale(1);
+   }
+
+   50% {
+      transform: translateX(-50%) scale(1.02);
+   }
+}
+
+/* Untuk browser yang tidak support backdrop-filter */
+@supports not (backdrop-filter: blur(10px)) {
+   .error-notification {
+      background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+   }
+
+   .error-overlay {
+      background: rgba(255, 107, 107, 0.95);
+   }
+}
